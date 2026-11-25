@@ -1,5 +1,5 @@
 /*
- * selfcheck-th core: parse your own Facebook / X export and score posts against rules.
+ * CheckPost TH core: parse your own Facebook / X export and score posts against rules.
  * Pure functions, no network. Runs in the browser and in Node (for tests).
  */
 (function (root) {

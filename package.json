@@ -1,5 +1,5 @@
 {
-  "name": "selfcheck-th",
+  "name": "checkpost-th",
   "version": "0.1.0",
   "private": true,
   "description": "Scan your own Facebook / X data export for posts that may carry legal risk in Thailand. Runs offline in the browser.",

@@ -1,4 +1,4 @@
-# SelfCheck TH
+# เช็คโพสต์ (CheckPost TH)
 
 Scan **your own** Facebook or X (Twitter) data export for posts that may carry legal risk in Thailand, then delete or hide them yourself.
 

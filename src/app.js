@@ -178,7 +178,7 @@
   $('csv').addEventListener('click', function () {
     var blob = new Blob([S.toCsv(filtered(), markOf, function (it) { return ai[it.id]; })], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'selfcheck-flagged.csv';
+    a.href = URL.createObjectURL(blob); a.download = 'checkpost-flagged.csv';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   });
