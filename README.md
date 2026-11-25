@@ -25,7 +25,7 @@ Facebook exports do not include post URLs, so most Facebook rows link to your Ac
 | `index.html` | Basic scan: keyword and tone rules. Nothing to install. | None at all (`connect-src 'none'`) |
 | `full.html` | Full scan: the basic scan, then a model running on your own computer (through [Ollama](https://ollama.com)) reads each post again and gives a second opinion with a short reason. It can also read posts the keyword scan did not flag. | Only `http://localhost:11434`, the Ollama program on your computer |
 
-The full scan works on macOS and Windows. The page walks through the setup (install Ollama, `ollama pull gemma3:4b`, allow the page with `OLLAMA_ORIGINS`) and the clean-up afterwards (remove the permission, `ollama rm`, uninstall). It refuses Ollama "cloud" models, because those send the text off the computer. The model's opinion is a second read, not a verdict: small models are unreliable on Thai sarcasm.
+The full scan works on macOS and Windows. The page walks through the setup (install Ollama, `ollama pull gemma3:4b`, run `ollama serve` with `OLLAMA_ORIGINS` set only for that terminal window) and the clean-up afterwards (close that window, `ollama rm`, uninstall). It refuses Ollama "cloud" models, because those send the text off the computer. The model's opinion is a second read, not a verdict: small models are unreliable on Thai sarcasm.
 
 They are separate files on purpose, so the basic page stays provably unable to connect to anything.
 

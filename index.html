@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- This policy is the promise: the browser itself blocks every request the page could make.
      index.html allows no connection at all. full.html allows only the model program on this computer (localhost). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-we8YhR30CSb3XtUocszXcvl8MB0deS5AFi3ohhxImv0=' 'sha256-tX3iF2y0N9dE1wySzk0lU4vrz9KQ7R3tqFLlpkbwYjw=' 'sha256-PucDaB4fG2m6Iugxj5mzfgijx47wR5OSOgxVUgM/t4A='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-we8YhR30CSb3XtUocszXcvl8MB0deS5AFi3ohhxImv0=' 'sha256-SWCTkf5YEVQ2mx3KpOQV890eJj3yj85Nfp6OEVxWV14=' 'sha256-5GWJOz08jM0MCyZLve0DaHyDAPbt552i2/EMjVd8nbo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>เช็คโพสต์ตัวเอง (SelfCheck TH) - สแกนในเครื่อง ไม่ส่งข้อมูลออก</title>
 <style>
 :root{
@@ -126,7 +126,8 @@ input[type=search],select{font:inherit;color:var(--ink);padding:7px 10px;border-
 .post blockquote{margin:0;padding:14px 16px 16px;font-size:1.12rem;overflow-wrap:anywhere;white-space:pre-line;color:var(--ink)}
 .item .why,.item .ai{margin:0 0 6px}
 .item .ai{padding:6px 10px;border-radius:4px;background:var(--band)}
-.item .ai.risky{box-shadow:inset 4px 0 0 var(--hi)}.item .ai.fine{box-shadow:inset 4px 0 0 var(--go)}.item .ai.unclear{box-shadow:inset 4px 0 0 var(--md)}
+.item .ai.risky{box-shadow:inset 4px 0 0 var(--hi)}.item .ai.fine{box-shadow:inset 4px 0 0 var(--ink2)}.item .ai .caveat{display:block;font-size:.88rem;color:var(--ink2);margin-top:2px}
+.trial{display:inline-block;background:var(--md);color:#fff;font-size:.8rem;font-weight:400;padding:1px 8px;border-radius:4px;margin-left:6px;vertical-align:middle}.item .ai.unclear{box-shadow:inset 4px 0 0 var(--md)}
 .item .law{font-size:.9rem;color:var(--ink2);margin-bottom:12px}
 .item .law summary{cursor:pointer}
 .item .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -156,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">SelfCheck TH</a>
-  <span class="buildtag only-basic">สแกนพื้นฐาน</span><span class="buildtag only-full">สแกนแบบเต็ม</span>
+  <span class="buildtag only-basic">สแกนพื้นฐาน</span><span class="buildtag only-full">สแกนแบบเต็ม (ทดลอง)</span>
   <nav aria-label="เนื้อหาในหน้านี้">
     <a href="#know">ควรรู้ก่อนเริ่ม</a><a href="#start">เริ่มสแกน</a>
   </nav>
@@ -236,9 +237,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
       <h2>เลือกแบบสแกน</h2>
       <div class="modes">
         <div class="mode only-basic current"><b>สแกนพื้นฐาน</b> <span class="here">กำลังใช้อยู่</span><div class="soft small">ค้นด้วยรายการคำ ไม่ต้องติดตั้งอะไร เสร็จในไม่กี่วินาที</div></div>
-        <a class="mode only-basic" href="full.html#start"><b>สแกนแบบเต็ม</b><div class="soft small">เพิ่มโมเดล AI ในเครื่องคุณอ่านบริบทซ้ำ ต้องติดตั้ง Ollama และโมเดลราว 3 GB</div></a>
+        <a class="mode only-basic" href="full.html#start"><b>สแกนแบบเต็ม</b><span class="trial">ทดลอง</span><div class="soft small">เพิ่มโมเดล AI ในเครื่องคุณอ่านบริบทซ้ำ ต้องติดตั้ง Ollama และโมเดลราว 3 GB</div></a>
         <a class="mode only-full" href="index.html#start"><b>สแกนพื้นฐาน</b><div class="soft small">ค้นด้วยรายการคำ ไม่ต้องติดตั้งอะไร เสร็จในไม่กี่วินาที</div></a>
-        <div class="mode only-full current"><b>สแกนแบบเต็ม</b> <span class="here">กำลังใช้อยู่</span><div class="soft small">เพิ่มโมเดล AI ในเครื่องคุณอ่านบริบทซ้ำ ช้ากว่า เสร็จแล้วลบออกได้</div></div>
+        <div class="mode only-full current"><b>สแกนแบบเต็ม</b><span class="trial">ทดลอง</span> <span class="here">กำลังใช้อยู่</span><div class="soft small">เพิ่มโมเดล AI ในเครื่องคุณอ่านบริบทซ้ำ ช้ากว่า เสร็จแล้วลบออกได้</div></div>
       </div>
       <p class="soft small">สองแบบแยกเป็นคนละไฟล์โดยตั้งใจ เพื่อให้หน้าสแกนพื้นฐานพิสูจน์ได้ว่าต่อเน็ตไม่ได้เลย</p>
 
@@ -252,10 +253,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
           <li>เปิด <span class="os-mac">Terminal</span><span class="os-win" hidden>PowerShell</span> แล้วดาวน์โหลดโมเดล (ครั้งเดียว ต้องใช้เน็ต)
             <pre class="cmd"><code>ollama pull gemma3:4b</code></pre>
             <span class="soft small">ใช้โมเดลอื่นที่อ่านภาษาไทยได้ก็ได้ ขอให้เป็นโมเดลที่รันในเครื่อง</span></li>
-          <li>อนุญาตให้หน้านี้คุยกับ Ollama แล้วปิดและเปิด Ollama ใหม่
-            <pre class="cmd os-mac"><code>launchctl setenv OLLAMA_ORIGINS "<span class="originVal">*</span>"</code></pre>
-            <pre class="cmd os-win" hidden><code>setx OLLAMA_ORIGINS "<span class="originVal">*</span>"</code></pre>
-            <div class="alert" id="originWarn" hidden>คุณเปิดหน้านี้จากไฟล์ในเครื่อง Ollama จึงต้องตั้งค่าเป็น <code>*</code> ซึ่งแปลว่าเว็บไหนก็เรียกโมเดลในเครื่องคุณได้ตลอดที่ตั้งค่านี้ไว้ ระหว่างสแกนให้ปิดแท็บอื่น และยกเลิกค่านี้ในขั้นที่ ๕</div>
+          <li>อนุญาตให้หน้านี้คุยกับ Ollama เฉพาะช่วงที่สแกน: ปิดโปรแกรม Ollama ก่อน (<span class="os-mac">ไอคอนบนแถบเมนู</span><span class="os-win" hidden>ไอคอนที่มุมขวาล่าง</span> &rsaquo; Quit Ollama) แล้วรันคำสั่งนี้ <b>เปิดหน้าต่างทิ้งไว้</b>ตลอดการสแกน
+            <pre class="cmd os-mac"><code>OLLAMA_ORIGINS="<span class="originVal">*</span>" ollama serve</code></pre>
+            <pre class="cmd os-win" hidden><code>$env:OLLAMA_ORIGINS="<span class="originVal">*</span>"; ollama serve</code></pre>
+            <span class="soft small">สิทธิ์นี้อยู่แค่ในหน้าต่างนี้ ปิดหน้าต่างหรือกด Ctrl+C แล้วสิทธิ์หายทันที ไม่ค้างในเครื่อง</span>
+            <div class="alert" id="originWarn" hidden>คุณเปิดหน้านี้จากไฟล์ในเครื่อง Ollama จึงต้องใช้ค่า <code>*</code> ซึ่งแปลว่าระหว่างที่หน้าต่างนั้นเปิดอยู่ เว็บไหนก็เรียกโมเดลในเครื่องคุณได้ ระหว่างสแกนให้ปิดแท็บอื่น และปิดหน้าต่างนั้นทันทีที่เสร็จ</div>
           </li>
           <li>ปิดเน็ตได้ตั้งแต่ตรงนี้ แล้วกด
             <div class="row" style="margin-top:6px"><button type="button" class="primary" id="aiConnect">เชื่อมต่อโมเดลในเครื่อง</button>
@@ -317,7 +319,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
         <div class="stats" id="stats"></div>
 
         <div class="aibox only-full">
-          <h3>ให้โมเดลในเครื่องอ่านซ้ำ</h3>
+          <h3>ให้โมเดลในเครื่องอ่านซ้ำ <span class="trial">ทดลอง</span></h3>
+          <p class="small" style="margin:.4em 0"><b>ยังอยู่ในขั้นทดลอง</b> ในการทดสอบกับโพสต์จริง โมเดลบอกว่า "น่าจะไม่เสี่ยง" กับโพสต์ที่ควรระวังอยู่บ้าง อย่าใช้ความเห็นของโมเดลเป็นเหตุผลข้ามโพสต์ที่ติดธง</p>
           <p class="soft small" style="margin:.3em 0 .8em">โมเดลจะอ่านทีละโพสต์แล้วบอกว่าน่าจะเสี่ยง ไม่แน่ใจ หรือน่าจะไม่เสี่ยง พร้อมเหตุผลสั้นๆ ธงเดิมยังอยู่ครบ คุณเป็นคนตัดสิน ถ้าเชื่อมต่อโมเดลไว้แล้ว โมเดลจะเริ่มอ่านโพสต์ที่ติดธงเองทันทีที่เปิดไฟล์ ส่วนการอ่านทุกโพสต์ต้องกดเอง</p>
           <div class="row">
             <select id="aiScope" aria-label="ขอบเขต"><option value="flagged">เฉพาะโพสต์ที่ติดธง (เร็วกว่า)</option><option value="all">ทุกโพสต์ รวมที่ไม่ติดธง (ช้ามาก อาจหลายชั่วโมง)</option></select>
@@ -362,10 +365,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
         <li><b>ลบไฟล์ .zip และโฟลเดอร์ที่แตกไว้</b> ออกจากเครื่อง รวมถึงในถังขยะ และไฟล์ CSV ถ้าไม่ใช้แล้ว</li>
         <li><button type="button" id="clear">ล้างผลสแกนออกจากหน้านี้</button></li>
         <li><button type="button" id="forget">ลบสถานะที่บันทึกไว้ในเบราว์เซอร์นี้</button></li>
-        <li class="only-full"><b>ยกเลิกสิทธิ์ที่ให้หน้านี้คุยกับ Ollama</b> แล้วปิดและเปิด Ollama ใหม่
-          <pre class="cmd os-mac"><code>launchctl unsetenv OLLAMA_ORIGINS</code></pre>
-          <pre class="cmd os-win" hidden><code>reg delete HKCU\Environment /v OLLAMA_ORIGINS /f</code></pre></li>
-        <li class="only-full"><b>ลบโมเดล</b> ถ้าไม่ใช้ต่อ
+        <li class="only-full"><b>ปิดหน้าต่าง Terminal<span class="os-win" hidden> / PowerShell</span> ที่รัน <code>ollama serve</code></b> (หรือกด Ctrl+C) สิทธิ์ที่ให้หน้านี้คุยกับ Ollama จะหายทันที</li>
+        <li class="only-full"><b>ลบโมเดล</b> ถ้าไม่ใช้ต่อ (เปิดโปรแกรม Ollama ตามปกติก่อน)
           <pre class="cmd"><code>ollama rm gemma3:4b</code></pre></li>
         <li class="only-full"><b>ถอนการติดตั้ง Ollama</b> ถ้าไม่ใช้ต่อ
           <span class="os-mac">ออกจากโปรแกรม ลาก Ollama จากโฟลเดอร์ Applications ลงถังขยะ แล้วลบโฟลเดอร์ <code>~/.ollama</code></span>
@@ -647,7 +648,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
     return (start > 0 ? '…' : '') + flat.slice(start, start + max) + (start + max < flat.length ? '…' : '');
   }
   function fbActivityLogUrl() { return 'https://www.facebook.com/me/allactivity?category_key=MANAGEPOSTSPHOTOSANDVIDEOS'; }
-  function csvCell(v) { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  // A cell that starts with = + - @ tab or CR would run as a formula in Excel or Sheets; a leading ' makes it plain text.
+  function csvCell(v) {
+    v = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
   var LEVEL_TH = { high: 'สูง', medium: 'กลาง', low: 'ต่ำ' };
   // markOf: optional function(item) -> 'done' | 'safe' | undefined
   function toCsv(rows, markOf, aiOf) {
@@ -978,7 +984,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
         '<figcaption><span class="plat">' + (it.platform === 'x' ? ICON_X + 'X' : ICON_FB + 'Facebook') + '</span><span>' + said + '</span><span>' + (when ? 'เมื่อ ' + esc(when) : 'ไม่มีวันที่ในไฟล์') + '</span></figcaption>' +
         '<blockquote>' + highlight(it.text, res) + '</blockquote></figure>' +
         '<p class="why"><b>ทำไมถึงติดธง:</b> ' + esc(res.reasons[0] || '') + '</p>' +
-        (a ? '<p class="ai ' + esc(a.v) + '"><b>โมเดลในเครื่องเห็นว่า ' + esc(S.AI_TH[a.v] || '') + '</b>' + (a.reason ? ' ' + esc(a.reason) : '') + '</p>' : '') +
+        (a ? '<p class="ai ' + esc(a.v) + '"><b>โมเดลในเครื่องเห็นว่า ' + esc(S.AI_TH[a.v] || '') + '</b>' + (a.reason ? ' ' + esc(a.reason) : '') + (a.v === 'fine' ? '<span class="caveat">โมเดลพลาดได้ ถ้าโพสต์นี้ติดธง ให้อ่านเองก่อนตัดสินใจ</span>' : '') + '</p>' : '') +
         (res.categories.some(function (c) { return c.law; }) ? '<details class="law"><summary>กฎหมายที่เกี่ยวข้อง</summary>' + res.categories.map(function (c) { return '<div>' + esc(c.law) + '</div>'; }).join('') + '</details>' : '') +
         '<div class="acts"><a class="btn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>' +
         '<span class="grow"></span>' + btn('done') + btn('safe') + '</div>' +

@@ -17,7 +17,7 @@
 ## Full scan (`full.html`)
 - This page is the same as `index.html` plus one script that sends each post's text to the Ollama program running on your own computer, at `http://localhost:11434`, and reads back its opinion. Its policy is `connect-src http://localhost:11434`, so the browser blocks every other destination.
 - The text does not leave your computer as long as the model you pick runs locally. Ollama also offers "cloud" models that process text on Ollama's servers; the page hides those and will not use them.
-- To let the page reach Ollama you set `OLLAMA_ORIGINS`. If you open the page from a file, the value has to be `*`, which lets any website you visit call your local model while it is set. Close other tabs during the scan and remove the setting afterwards. The page shows the commands for both.
+- To let the page reach Ollama you quit the Ollama app and run `ollama serve` in a terminal with `OLLAMA_ORIGINS` set for that one process. The permission ends when you close that window; nothing is left set on the computer. If you open the page from a file, the value has to be `*`, which lets any website you visit call your local model while that window is open, so close other tabs during the scan and close the window as soon as you finish. A hosted copy uses its exact address instead.
 - Model opinions live only in the open tab. They are not saved.
 
 ## Links

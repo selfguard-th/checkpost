@@ -266,7 +266,12 @@
     return (start > 0 ? '…' : '') + flat.slice(start, start + max) + (start + max < flat.length ? '…' : '');
   }
   function fbActivityLogUrl() { return 'https://www.facebook.com/me/allactivity?category_key=MANAGEPOSTSPHOTOSANDVIDEOS'; }
-  function csvCell(v) { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  // A cell that starts with = + - @ tab or CR would run as a formula in Excel or Sheets; a leading ' makes it plain text.
+  function csvCell(v) {
+    v = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
   var LEVEL_TH = { high: 'สูง', medium: 'กลาง', low: 'ต่ำ' };
   // markOf: optional function(item) -> 'done' | 'safe' | undefined
   function toCsv(rows, markOf, aiOf) {

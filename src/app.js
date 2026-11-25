@@ -149,7 +149,7 @@
         '<figcaption><span class="plat">' + (it.platform === 'x' ? ICON_X + 'X' : ICON_FB + 'Facebook') + '</span><span>' + said + '</span><span>' + (when ? 'เมื่อ ' + esc(when) : 'ไม่มีวันที่ในไฟล์') + '</span></figcaption>' +
         '<blockquote>' + highlight(it.text, res) + '</blockquote></figure>' +
         '<p class="why"><b>ทำไมถึงติดธง:</b> ' + esc(res.reasons[0] || '') + '</p>' +
-        (a ? '<p class="ai ' + esc(a.v) + '"><b>โมเดลในเครื่องเห็นว่า ' + esc(S.AI_TH[a.v] || '') + '</b>' + (a.reason ? ' ' + esc(a.reason) : '') + '</p>' : '') +
+        (a ? '<p class="ai ' + esc(a.v) + '"><b>โมเดลในเครื่องเห็นว่า ' + esc(S.AI_TH[a.v] || '') + '</b>' + (a.reason ? ' ' + esc(a.reason) : '') + (a.v === 'fine' ? '<span class="caveat">โมเดลพลาดได้ ถ้าโพสต์นี้ติดธง ให้อ่านเองก่อนตัดสินใจ</span>' : '') + '</p>' : '') +
         (res.categories.some(function (c) { return c.law; }) ? '<details class="law"><summary>กฎหมายที่เกี่ยวข้อง</summary>' + res.categories.map(function (c) { return '<div>' + esc(c.law) + '</div>'; }).join('') + '</details>' : '') +
         '<div class="acts"><a class="btn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>' +
         '<span class="grow"></span>' + btn('done') + btn('safe') + '</div>' +

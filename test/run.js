@@ -102,6 +102,8 @@ const expected = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/expected.j
     assert.ok(csv.startsWith('\ufefflevel,level_th,score,date_bangkok'));
     assert.strictEqual(csv.split('\r\n').length, rows.length + 1);
     assert.ok(csv.includes('2025-01-01 11:53'));
+    const inj = S.toCsv([{ item: { ts: 0, platform: 'x', kind: 'post', text: '=HYPERLINK("http://evil")', url: '+cmd' }, result: { level: 'low', score: 2, categories: [], terms: ['-x'], reasons: ['@a'] } }]).split('\r\n')[1];
+    assert.ok(inj.includes("\"'=HYPERLINK(") && inj.includes(",'+cmd,") && inj.includes(",'-x,") && inj.includes(",'@a,"), 'formula cells are neutralised: ' + inj);
     assert.ok(csv.split('\r\n')[0].endsWith(',status,ai_verdict,ai_reason'));
     const marked = S.toCsv(rows, it => (it === rows[0].item ? 'done' : undefined)).split('\r\n');
     assert.ok(marked[1].endsWith(',จัดการแล้ว,,') && marked[2].endsWith(',,,'));
