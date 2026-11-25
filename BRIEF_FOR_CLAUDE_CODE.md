@@ -1,6 +1,6 @@
 # Brief: เช็คโพสต์ (CheckPost TH), handoff to Claude Code
 
-> Name decided 25 Nov 2026: เช็คโพสต์ / CheckPost TH, GitHub org `checkpost-th`. Earlier drafts used Post Detox TH.
+> Name decided 25 Nov 2026: เช็คโพสต์ / CheckPost TH, repo `checkpost` under the umbrella GitHub org `selfguard-th` (chosen 25 Nov 2026; `selfguard` alone was taken). Earlier drafts used Post Detox TH.
 
 ## Goal
 An open-source, privacy-first tool that lets Thai people scan THEIR OWN social media data export for legal-risk posts (lese majeste s.112, Computer Crime Act s.14, defamation, contempt of court, election or official defamation, other people's personal data, gambling or investment ads), so they can make those posts private or delete them ("detox"). Not legal advice.
@@ -8,7 +8,7 @@ An open-source, privacy-first tool that lets Thai people scan THEIR OWN social m
 ## Non-negotiable principles
 1. **Own data only.** Input is the user's own downloaded export (Facebook "Download your information" JSON; X archive `data/tweets.js`). No login-based scanning, no scraping, and no way to look up someone else's account, to prevent abuse such as hunting people's posts to file complaints.
 2. **No data leaves the device.** A single static `index.html` that runs entirely in the browser and works offline. A strict CSP blocks all network calls (`connect-src 'none'`), with no CDN, analytics, accounts or server.
-3. **Verifiable.** The code is public on GitHub, served via GitHub Pages (`checkpost-th.github.io`), and builds reproducibly.
+3. **Verifiable.** The code is public on GitHub, served via GitHub Pages (`selfguard-th.github.io/checkpost`), and builds reproducibly.
 4. **Repo is not a collection of risky content.** Rules are neutral, categorized terms with weights and reasons. Fixtures are synthetic and mild. No real posts from anyone, and never commit real exports (`.gitignore` already covers this).
 5. **Neutral branding.** No "112" or political words in the name or org. "s.112" may appear in the description and SEO.
 6. **Disclaimer everywhere:** not legal advice, it may miss things, and it may flag too much.
@@ -35,6 +35,6 @@ An open-source, privacy-first tool that lets Thai people scan THEIR OWN social m
 Any server, login or OAuth, scraping, telemetry, or storing user data. Auto-deleting posts (the user acts themselves via the links). Collecting real examples of offending posts.
 
 ## Before public launch (owner decisions)
-- The owner creates the GitHub org `checkpost-th` themselves (separate email suggested).
+- The owner creates the GitHub org `selfguard-th` and the repo `checkpost` themselves (separate email suggested).
 - A rights lawyer reviews the UI wording, disclaimer and rules.
 - Invite security or digital-rights community reviewers to audit the code publicly.
