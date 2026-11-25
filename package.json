@@ -1,0 +1,12 @@
+{
+  "name": "selfcheck-th",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scan your own Facebook / X data export for posts that may carry legal risk in Thailand. Runs offline in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node test/run.js"
+  },
+  "engines": { "node": ">=20" }
+}

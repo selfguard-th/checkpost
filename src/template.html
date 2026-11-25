@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the promise: the browser itself blocks every request the page could make.
+     index.html allows no connection at all. full.html allows only the model program on this computer (localhost). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>เช็คโพสต์ตัวเอง (SelfCheck TH) - สแกนในเครื่อง ไม่ส่งข้อมูลออก</title>
+<style>
+:root{
+  --ink:#10203a;--ink2:#44526a;--paper:#fff;--band:#eef2f6;--line:#d5dce5;
+  --pen:#ffe14a;--go:#1c7a4c;--hi:#c2302a;--md:#cf7a16;--lo:#6f7a3d;
+  --font:"Sukhumvit Set","IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI","Thonburi",Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.75}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.read{max-width:38em}
+h1,h2,h3{line-height:1.3;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:.7em 0}
+.soft{color:var(--ink2)}.small{font-size:.9rem}
+mark{background:var(--pen);color:inherit;padding:0 3px;border-radius:2px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--band);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre.cmd{background:var(--ink);color:#fff;padding:12px 14px;border-radius:6px;overflow-x:auto;margin:8px 0;font-size:.86rem;line-height:1.5}
+pre.cmd code{background:none;color:inherit;padding:0}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:800;text-decoration:none}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:.95rem}
+.top nav a{text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover{border-bottom-color:var(--pen)}
+.buildtag{font-size:.82rem;background:var(--band);border-radius:4px;padding:2px 8px}
+
+/* hero */
+.hero{padding:40px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.hero p.lede{font-size:1.08rem;max-width:30em}
+.think{margin:16px 0;padding:10px 0 10px 18px;border-left:6px solid var(--pen)}
+.think p{margin:0;font-size:1.3rem;font-weight:700;line-height:1.5}
+.think footer{border:0;padding:0;margin-top:4px;font-size:.85rem;color:var(--ink2)}
+.specimen{border:1px solid var(--line);border-left:6px solid var(--md);border-radius:8px;padding:14px 16px;background:#fff}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:6px;margin-top:6px}
+.cta:hover{background:#1c3157}
+
+/* what / how / risk in one band */
+.know{background:var(--band);padding:30px 0 22px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.know h2{font-size:1.15rem;margin-bottom:8px}
+.know p{margin:.4em 0}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:5px 0 5px 26px;position:relative}
+ul.yes li::before{content:"";position:absolute;left:3px;top:.85em;width:11px;height:6px;border-left:3px solid var(--go);border-bottom:3px solid var(--go);transform:rotate(-45deg)}
+ul.no li::before{content:"";position:absolute;left:2px;top:1.05em;width:14px;height:3px;background:var(--hi)}
+ul.warn li::before{content:"";position:absolute;left:5px;top:.75em;width:9px;height:9px;background:var(--md);transform:rotate(45deg)}
+.wall{border-left:4px solid var(--hi);padding:6px 12px;margin:8px 0;background:#fff;border-radius:0 6px 6px 0;font-size:.95rem}
+.wall b{color:var(--hi)}
+details.more{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+details.more summary{cursor:pointer;font-weight:700}
+dl.risks{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+dl.risks div{padding:10px 0;border-top:1px solid var(--line)}
+dl.risks dt{font-weight:700}
+dl.risks dd{margin:2px 0 0;color:var(--ink2)}
+
+/* steps */
+.steps{padding:14px 24px 40px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;padding:24px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .num{font-size:1.5rem;font-weight:800;line-height:1;width:44px;height:44px;display:grid;place-items:center;background:var(--pen);border-radius:50%}
+.step h2{font-size:1.35rem;margin:6px 0 10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{display:block;border:2px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;text-decoration:none}
+a.mode:hover{border-color:var(--ink2)}
+.mode.current{border-color:var(--ink);background:#fffbe0}
+.mode .here{background:var(--ink);color:#fff;font-size:.8rem;padding:1px 8px;border-radius:4px}
+.setup{margin-top:16px;padding:14px 18px;background:var(--band);border-radius:8px}
+.setup ol{padding-left:1.3em;margin:8px 0}
+.setup li{margin:8px 0}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fff;padding:4px 16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.alert{border-left:5px solid var(--hi);background:#fff;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+details.how{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+details.how summary{cursor:pointer;font-weight:700}
+details.how ol{margin:8px 0;padding-left:1.3em}
+.drop{border:2px dashed var(--ink2);border-radius:8px;padding:24px 18px;text-align:center;background:var(--band)}
+.drop.over{border-color:var(--ink);background:#fff8c9}
+button,.btn{font:inherit;color:var(--ink);padding:8px 16px;border-radius:6px;border:1px solid var(--ink2);background:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+label.btn input{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search],select{font:inherit;color:var(--ink);padding:7px 10px;border-radius:6px;border:1px solid var(--ink2);background:#fff;max-width:100%}
+
+/* results */
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 16px}
+.stat{font-size:.92rem;color:var(--ink2)}
+.stat b{display:block;font-size:1.7rem;color:var(--ink);line-height:1.2}
+.lv{display:inline-block;padding:1px 10px;border-radius:4px;color:#fff;font-size:.85rem;white-space:nowrap}
+.lv.high{background:var(--hi)}.lv.medium{background:var(--md)}.lv.low{background:var(--lo)}
+.filters{background:var(--band);border-radius:6px;padding:12px 14px;margin:12px 0;display:grid;gap:8px}
+.flabel{font-size:.88rem;color:var(--ink2)}
+.chip{background:#fff;border:1px solid var(--ink2);border-radius:6px;padding:3px 12px;cursor:pointer}
+.aibox{border:2px solid var(--ink);border-radius:6px;padding:16px 18px;margin:0 0 18px}
+.bar{height:8px;background:var(--band);border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.item{border:1px solid var(--line);border-left:6px solid var(--lo);border-radius:6px;padding:16px 18px;margin:14px 0;background:#fff}
+.item.high{border-left-color:var(--hi)}.item.medium{border-left-color:var(--md)}
+.item.marked{opacity:.6;background:#fafbfc}
+.item .meta{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.item .meta .where{color:var(--ink2);font-size:.9rem;display:flex;gap:12px;flex-wrap:wrap}
+.post{margin:12px 0;border-radius:12px;overflow:hidden;border:2px solid var(--pc);background:var(--pt);--pc:#1b66d1;--pt:#e8f0fd}
+.post.x{--pc:#0f1419;--pt:#eef0f2}
+.post figcaption{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;padding:7px 14px;font-size:.9rem;color:#fff;background:var(--pc)}
+.post .plat{font-weight:800;display:inline-flex;align-items:center;gap:7px}
+.post .plat svg{width:20px;height:20px;display:block}
+.post blockquote{margin:0;padding:14px 16px 16px;font-size:1.12rem;overflow-wrap:anywhere;white-space:pre-line;color:var(--ink)}
+.item .why,.item .ai{margin:0 0 6px}
+.item .ai{padding:6px 10px;border-radius:4px;background:var(--band)}
+.item .ai.risky{box-shadow:inset 4px 0 0 var(--hi)}.item .ai.fine{box-shadow:inset 4px 0 0 var(--go)}.item .ai.unclear{box-shadow:inset 4px 0 0 var(--md)}
+.item .law{font-size:.9rem;color:var(--ink2);margin-bottom:12px}
+.item .law summary{cursor:pointer}
+.item .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item .acts .grow{flex:1}
+.item .hint{margin-top:8px;font-size:.9rem;color:var(--ink2)}
+button.mk.on{background:var(--go);border-color:var(--go);color:#fff}
+.empty{text-align:center;padding:28px;color:var(--ink2)}
+ul.tidy{padding-left:1.2em}
+ul.tidy li{margin:8px 0}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);font-size:.9rem}
+
+[data-build=basic] .only-full{display:none!important}
+[data-build=full] .only-basic{display:none!important}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  body{font-size:16px}
+  .hero{padding:26px 0}
+  .hero .wrap,.three,.modes,dl.risks{grid-template-columns:1fr}
+  .three{gap:18px}
+  .step{grid-template-columns:36px minmax(0,1fr);gap:0 12px}
+  .step .num{width:36px;height:36px;font-size:1.2rem}
+  .top nav{margin-left:0}
+}
+</style>
+</head>
+<body data-build="basic">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">SelfCheck TH</a>
+  <span class="buildtag only-basic">สแกนพื้นฐาน</span><span class="buildtag only-full">สแกนแบบเต็ม</span>
+  <nav aria-label="เนื้อหาในหน้านี้">
+    <a href="#know">ควรรู้ก่อนเริ่ม</a><a href="#start">เริ่มสแกน</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>โพสต์เก่าของคุณ ยังปลอดภัยอยู่ไหม</h1>
+    <blockquote class="think">
+      <p>ก่อนโพสต์ เราเป็นนายของคำพูด หลังโพสต์ คำพูดเป็นนายของเรา</p>
+      <footer>ดัดแปลงจากสุภาษิตไทย "ก่อนพูดเราเป็นนายคำพูด หลังพูดคำพูดเป็นนายเรา"</footer>
+    </blockquote>
+    <p class="lede">การให้ร้ายคนอื่นบนอินเทอร์เน็ตเป็นสิ่งที่ผิด ทั้งต่อคนที่ถูกพูดถึงและอาจผิดกฎหมายด้วย คิดก่อนโพสต์ทุกครั้ง</p>
+    <p class="lede">ถ้าเคยพลาดไปแล้วและอยากกลับตัว เครื่องมือนี้ช่วยไล่อ่านโพสต์ คอมเมนต์ และสิ่งที่เคยกดถูกใจบน Facebook และ X จากไฟล์ข้อมูลของคุณเอง แล้วชี้ว่าอันไหนควรกลับไปดู คุณตัดสินใจและไปลบหรือซ่อนเอง</p>
+    <a class="cta" href="#start">ตรวจโพสต์ของตัวเอง</a>
+  </div>
+  <div class="specimen" aria-label="ตัวอย่างผลสแกน (ข้อความสมมติ)">
+    <div class="row"><span class="lv medium">เสี่ยงกลาง</span><b>ศาลและกระบวนการยุติธรรม</b></div>
+    <figure class="post x"><figcaption><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</span><span>คุณโพสต์</span><span>เมื่อ 2019-03-14 22:30</span></figcaption>
+      <blockquote>อ่านข่าวแล้วหงุดหงิด <mark>ศาลเตี้ย</mark>ชัดๆ <mark>555</mark></blockquote></figure>
+    <p class="small" style="margin:0"><b>ทำไมถึงติดธง:</b> กล่าวถึงศาลร่วมกับน้ำเสียงประชด</p>
+    <p class="soft small" style="margin:4px 0 0">ตัวอย่างสมมติ</p>
+  </div>
+</div></section>
+
+<section class="know" id="know"><div class="wrap">
+  <div class="three">
+    <div>
+      <h2>เราทำอะไร</h2>
+      <ul class="plain yes">
+        <li>อ่านไฟล์ข้อมูลจากบัญชีของคุณเอง</li>
+        <li>ชี้โพสต์ที่อาจเสี่ยง พร้อมเหตุผล</li>
+        <li>พาไปที่โพสต์ ให้คุณลบหรือซ่อนเอง</li>
+      </ul>
+      <ul class="plain no">
+        <li>ไม่ล็อกอินแทนคุณ ไม่ดูบัญชีคนอื่น</li>
+        <li>ไม่ลบให้ และไม่ตัดสินว่าผิดกฎหมาย</li>
+      </ul>
+    </div>
+    <div>
+      <h2>ทำงานยังไง</h2>
+      <p>ทุกอย่างเกิดในเบราว์เซอร์บนเครื่องคุณ หน้านี้เป็นไฟล์เดียว ไม่มีเซิร์ฟเวอร์</p>
+      <div class="wall only-basic"><b>อินเทอร์เน็ตถูกปิดกั้น</b> หน้านี้ส่งหรือรับอะไรจากเน็ตไม่ได้เลย ปิด Wi-Fi ก่อนใช้ก็ได้</div>
+      <div class="wall only-full"><b>อินเทอร์เน็ตถูกปิดกั้น ยกเว้นทางเดียว</b> คุยได้กับโปรแกรม Ollama ในเครื่องคุณเท่านั้น</div>
+      <p class="soft small">ปิดแท็บแล้วโพสต์และผลสแกนหายหมด</p>
+    </div>
+    <div>
+      <h2>ความเสี่ยง</h2>
+      <ul class="plain warn">
+        <li>ไม่เจอ ไม่ได้แปลว่าปลอดภัย</li>
+        <li>ติดธงเกินบ่อย ธงคือ "ควรอ่านอีกรอบ"</li>
+        <li>ลบแล้ว ภาพที่คนแคปไว้ยังอยู่</li>
+        <li>มีคดีอยู่แล้ว ปรึกษาทนายก่อนลบ</li>
+      </ul>
+    </div>
+  </div>
+  <details class="more"><summary>อ่านรายละเอียดทั้งหมด</summary>
+    <dl class="risks">
+      <div><dt>ไม่ใช่คำปรึกษาทางกฎหมาย</dt><dd>เป็นการคัดกรองเบื้องต้น ไม่ได้ตัดสินว่าโพสต์ไหนผิด ถ้ากังวลจริงควรปรึกษาทนาย</dd></div>
+      <div><dt>สิ่งที่พลาดได้</dt><dd>คำแสลง คำเลี่ยง ตัวย่อ การพูดอ้อม และข้อความในรูปหรือวิดีโอ เราไม่อ่านแชทส่วนตัว รูป หรือวิดีโอ</dd></div>
+      <div><dt>ติดธงเกิน</dt><dd>ในการทดสอบของเรา โพสต์ที่ติดธงส่วนใหญ่ไม่มีปัญหาจริง</dd></div>
+      <div><dt>ไฟล์ข้อมูลคือของอ่อนไหว</dt><dd>ไฟล์ .zip มีทุกอย่างที่คุณเคยโพสต์ อย่าส่งให้ใคร และลบทิ้งเมื่อสแกนเสร็จ</dd></div>
+      <div><dt>สิ่งที่จำไว้ในเบราว์เซอร์</dt><dd>เฉพาะรหัสย่อของแถวที่คุณติ๊กว่าจัดการแล้ว ไม่มีข้อความ วันที่ หรือลิงก์ ลบได้ในขั้นที่ ๕</dd></div>
+      <div><dt>ตรวจเองได้</dt><dd>โค้ดเปิดเผยทั้งหมด และดูแท็บ Network ในเครื่องมือนักพัฒนาระหว่างสแกนได้ว่าไม่มีอะไรออกนอกเครื่อง</dd></div>
+      <div class="only-full"><dt>โมเดล AI เดาผิดได้ทั้งสองทาง</dt><dd>โมเดลขนาดเล็กอ่านประชดภาษาไทยได้ไม่แม่น ใช้เป็นความเห็นที่สอง ไม่ใช่คำตัดสิน</dd></div>
+      <div class="only-full"><dt>ใช้โมเดลที่รันในเครื่องเท่านั้น</dt><dd>โมเดลที่ชื่อลงท้ายว่า cloud ส่งข้อความออกไปข้างนอก หน้านี้จะไม่ให้เลือก</dd></div>
+    </dl>
+  </details>
+</div></section>
+
+<div class="wrap steps" id="start">
+
+  <section class="step">
+    <div class="num" aria-hidden="true">๑</div>
+    <div>
+      <h2>เลือกแบบสแกน</h2>
+      <div class="modes">
+        <div class="mode only-basic current"><b>สแกนพื้นฐาน</b> <span class="here">กำลังใช้อยู่</span><div class="soft small">ค้นด้วยรายการคำ ไม่ต้องติดตั้งอะไร เสร็จในไม่กี่วินาที</div></div>
+        <a class="mode only-basic" href="full.html#start"><b>สแกนแบบเต็ม</b><div class="soft small">เพิ่มโมเดล AI ในเครื่องคุณอ่านบริบทซ้ำ ต้องติดตั้ง Ollama และโมเดลราว 3 GB</div></a>
+        <a class="mode only-full" href="index.html#start"><b>สแกนพื้นฐาน</b><div class="soft small">ค้นด้วยรายการคำ ไม่ต้องติดตั้งอะไร เสร็จในไม่กี่วินาที</div></a>
+        <div class="mode only-full current"><b>สแกนแบบเต็ม</b> <span class="here">กำลังใช้อยู่</span><div class="soft small">เพิ่มโมเดล AI ในเครื่องคุณอ่านบริบทซ้ำ ช้ากว่า เสร็จแล้วลบออกได้</div></div>
+      </div>
+      <p class="soft small">สองแบบแยกเป็นคนละไฟล์โดยตั้งใจ เพื่อให้หน้าสแกนพื้นฐานพิสูจน์ได้ว่าต่อเน็ตไม่ได้เลย</p>
+
+      <div class="setup only-full">
+        <h3>ติดตั้งโมเดลในเครื่อง</h3>
+        <div class="row" style="margin-top:8px"><span class="soft small">เครื่องของคุณ</span>
+          <span class="seg"><button type="button" id="osMac" aria-pressed="true">macOS</button><button type="button" id="osWin" aria-pressed="false">Windows</button></span>
+        </div>
+        <ol>
+          <li>ติดตั้ง Ollama จาก ollama.com แล้วเปิดโปรแกรมไว้</li>
+          <li>เปิด <span class="os-mac">Terminal</span><span class="os-win" hidden>PowerShell</span> แล้วดาวน์โหลดโมเดล (ครั้งเดียว ต้องใช้เน็ต)
+            <pre class="cmd"><code>ollama pull gemma3:4b</code></pre>
+            <span class="soft small">ใช้โมเดลอื่นที่อ่านภาษาไทยได้ก็ได้ ขอให้เป็นโมเดลที่รันในเครื่อง</span></li>
+          <li>อนุญาตให้หน้านี้คุยกับ Ollama แล้วปิดและเปิด Ollama ใหม่
+            <pre class="cmd os-mac"><code>launchctl setenv OLLAMA_ORIGINS "<span class="originVal">*</span>"</code></pre>
+            <pre class="cmd os-win" hidden><code>setx OLLAMA_ORIGINS "<span class="originVal">*</span>"</code></pre>
+            <div class="alert" id="originWarn" hidden>คุณเปิดหน้านี้จากไฟล์ในเครื่อง Ollama จึงต้องตั้งค่าเป็น <code>*</code> ซึ่งแปลว่าเว็บไหนก็เรียกโมเดลในเครื่องคุณได้ตลอดที่ตั้งค่านี้ไว้ ระหว่างสแกนให้ปิดแท็บอื่น และยกเลิกค่านี้ในขั้นที่ ๕</div>
+          </li>
+          <li>ปิดเน็ตได้ตั้งแต่ตรงนี้ แล้วกด
+            <div class="row" style="margin-top:6px"><button type="button" class="primary" id="aiConnect">เชื่อมต่อโมเดลในเครื่อง</button>
+              <select id="aiModel" hidden aria-label="โมเดล"></select></div>
+            <div class="soft small" id="aiStatus" role="status" style="margin-top:6px"></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num" aria-hidden="true">๒</div>
+    <div>
+      <h2>ดาวน์โหลดข้อมูลของคุณเอง</h2>
+      <p class="soft">แพลตฟอร์มส่งไฟล์ .zip ให้เฉพาะเจ้าของบัญชีที่ล็อกอินอยู่ กดดูวิธีของแต่ละที่</p>
+      <details class="how"><summary>Facebook</summary>
+        <ol>
+          <li>การตั้งค่าและความเป็นส่วนตัว &rsaquo; การตั้งค่า &rsaquo; ศูนย์บัญชี &rsaquo; ข้อมูลและสิทธิ์ของคุณ &rsaquo; <b>ดาวน์โหลดข้อมูลของคุณ</b></li>
+          <li>เลือกบัญชี Facebook แล้วเลือกเฉพาะ <b>โพสต์</b> <b>ความคิดเห็นและการแสดงความรู้สึก</b> และ <b>กลุ่ม</b></li>
+          <li>ช่วงเวลา <b>ตลอดเวลา</b> รูปแบบ <b>JSON</b> (ห้ามเลือก HTML) คุณภาพสื่อ ต่ำ</li>
+          <li>รออีเมลแจ้ง แล้วดาวน์โหลดไฟล์ .zip</li>
+        </ol>
+        <p class="soft small">ทางลัด: Facebook มีปุ่ม "จำกัดโพสต์ที่ผ่านมา" ที่เปลี่ยนโพสต์เก่าที่เคยเปิดสาธารณะให้เห็นเฉพาะเพื่อนได้ในคลิกเดียว ใช้คู่กับการสแกนได้</p>
+      </details>
+      <details class="how"><summary>X (Twitter)</summary>
+        <ol>
+          <li>ตั้งค่า &rsaquo; บัญชีของคุณ &rsaquo; <b>ดาวน์โหลดไฟล์เก็บถาวรของข้อมูลของคุณ</b></li>
+          <li>ยืนยันตัวตน แล้วรอ ปกติ 1 ถึง 3 วัน จากนั้นดาวน์โหลดไฟล์ .zip</li>
+          <li>ใช้ไฟล์ .zip ทั้งไฟล์ได้เลย เราอ่านโพสต์ ตอบกลับ รีโพสต์ โพสต์ยาว โพสต์ในคอมมูนิตี้ และโพสต์ที่กดถูกใจ ไม่อ่านข้อความส่วนตัว (DM)</li>
+        </ol>
+        <p class="soft small">X ซ่อนทีละโพสต์ไม่ได้ ต้องลบ หรือตั้งทั้งบัญชีเป็นส่วนตัว และข้อความของรีโพสต์อาจถูกตัดสั้นมาจาก X เอง</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num" aria-hidden="true">๓</div>
+    <div>
+      <h2>เปิดไฟล์ในหน้านี้</h2>
+      <div class="drop" id="drop">
+        <div>ลากไฟล์ .zip หรือโฟลเดอร์ที่แตกไฟล์แล้วมาวางที่นี่</div>
+        <div class="row" style="justify-content:center;margin-top:12px">
+          <label class="btn primary">เลือกไฟล์ .zip<input type="file" id="pickFiles" multiple accept=".zip,.json,.js"></label>
+          <label class="btn">เลือกทั้งโฟลเดอร์<input type="file" id="pickDir" webkitdirectory directory multiple></label>
+        </div>
+        <div class="soft small" style="margin-top:10px">ไฟล์ไม่ถูกอัปโหลดไปไหน เบราว์เซอร์อ่านจากเครื่องคุณโดยตรง</div>
+      </div>
+      <div id="status" class="soft" role="status" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num" aria-hidden="true">๔</div>
+    <div>
+      <h2>อ่านผล แล้วไปจัดการเอง</h2>
+      <p class="soft" id="noresults">ผลจะแสดงตรงนี้หลังเปิดไฟล์ในขั้นที่ ๓</p>
+      <div id="results" hidden>
+        <div class="stats" id="stats"></div>
+
+        <div class="aibox only-full">
+          <h3>ให้โมเดลในเครื่องอ่านซ้ำ</h3>
+          <p class="soft small" style="margin:.3em 0 .8em">โมเดลจะอ่านทีละโพสต์แล้วบอกว่าน่าจะเสี่ยง ไม่แน่ใจ หรือน่าจะไม่เสี่ยง พร้อมเหตุผลสั้นๆ ธงเดิมยังอยู่ครบ คุณเป็นคนตัดสิน ถ้าเชื่อมต่อโมเดลไว้แล้ว โมเดลจะเริ่มอ่านโพสต์ที่ติดธงเองทันทีที่เปิดไฟล์ ส่วนการอ่านทุกโพสต์ต้องกดเอง</p>
+          <div class="row">
+            <select id="aiScope" aria-label="ขอบเขต"><option value="flagged">เฉพาะโพสต์ที่ติดธง (เร็วกว่า)</option><option value="all">ทุกโพสต์ รวมที่ไม่ติดธง (ช้ามาก อาจหลายชั่วโมง)</option></select>
+            <button type="button" class="primary" id="aiStart" disabled>ให้โมเดลอ่าน</button>
+            <button type="button" id="aiStop" hidden>หยุด</button>
+          </div>
+          <div class="bar" aria-hidden="true"><i id="aiBar"></i></div>
+          <div class="soft small" id="aiProg" role="status" style="margin-top:6px">ยังไม่ได้เชื่อมต่อโมเดล กลับไปทำขั้นที่ ๑ ให้ครบก่อน</div>
+        </div>
+
+        <div class="filters">
+          <div class="row">
+            <span class="flabel">ระดับ</span>
+            <label class="chip"><input type="checkbox" class="flt" value="high" checked> สูง</label>
+            <label class="chip"><input type="checkbox" class="flt" value="medium" checked> กลาง</label>
+            <label class="chip"><input type="checkbox" class="flt" value="low" checked> ต่ำ</label>
+            <span class="flabel">เรียง</span>
+            <select id="sort"><option value="level">เสี่ยงสูงก่อน</option><option value="new">ใหม่ก่อน</option><option value="old">เก่าก่อน</option></select>
+            <select id="fltMark"><option value="todo">ยังไม่จัดการ</option><option value="all">ทุกสถานะ</option><option value="done">จัดการแล้ว</option><option value="safe">ไม่เสี่ยง</option></select>
+          </div>
+          <div class="row">
+            <select id="fltPlat"><option value="">ทุกแพลตฟอร์ม</option><option value="facebook">Facebook</option><option value="x">X</option></select>
+            <select id="fltKind"><option value="">ทุกประเภท</option><option value="post">โพสต์</option><option value="comment">คอมเมนต์</option><option value="group_post">โพสต์ในกลุ่ม</option><option value="reply">ตอบกลับ</option><option value="repost">รีโพสต์</option><option value="like">กดถูกใจ</option></select>
+            <select id="fltCat"><option value="">ทุกหมวด</option></select>
+            <select id="fltAi" class="only-full" aria-label="ความเห็นของโมเดล"><option value="">ทุกความเห็นของโมเดล</option><option value="risky">โมเดล: น่าจะเสี่ยง</option><option value="unclear">โมเดล: ไม่แน่ใจ</option><option value="fine">โมเดล: น่าจะไม่เสี่ยง</option><option value="none">โมเดลยังไม่ได้อ่าน</option></select>
+            <input type="search" id="q" placeholder="ค้นในข้อความ">
+          </div>
+        </div>
+        <div class="row" style="margin:10px 0"><span class="soft small" id="shown"></span><span style="flex:1"></span>
+          <button type="button" id="csv">ดาวน์โหลด CSV (เฉพาะที่แสดง)</button>
+        </div>
+        <div id="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num" aria-hidden="true">๕</div>
+    <div>
+      <h2>เก็บกวาดเมื่อเสร็จ</h2>
+      <ul class="tidy read">
+        <li><b>ลบไฟล์ .zip และโฟลเดอร์ที่แตกไว้</b> ออกจากเครื่อง รวมถึงในถังขยะ และไฟล์ CSV ถ้าไม่ใช้แล้ว</li>
+        <li><button type="button" id="clear">ล้างผลสแกนออกจากหน้านี้</button></li>
+        <li><button type="button" id="forget">ลบสถานะที่บันทึกไว้ในเบราว์เซอร์นี้</button></li>
+        <li class="only-full"><b>ยกเลิกสิทธิ์ที่ให้หน้านี้คุยกับ Ollama</b> แล้วปิดและเปิด Ollama ใหม่
+          <pre class="cmd os-mac"><code>launchctl unsetenv OLLAMA_ORIGINS</code></pre>
+          <pre class="cmd os-win" hidden><code>reg delete HKCU\Environment /v OLLAMA_ORIGINS /f</code></pre></li>
+        <li class="only-full"><b>ลบโมเดล</b> ถ้าไม่ใช้ต่อ
+          <pre class="cmd"><code>ollama rm gemma3:4b</code></pre></li>
+        <li class="only-full"><b>ถอนการติดตั้ง Ollama</b> ถ้าไม่ใช้ต่อ
+          <span class="os-mac">ออกจากโปรแกรม ลาก Ollama จากโฟลเดอร์ Applications ลงถังขยะ แล้วลบโฟลเดอร์ <code>~/.ollama</code></span>
+          <span class="os-win" hidden>การตั้งค่า &rsaquo; แอป &rsaquo; แอปที่ติดตั้ง &rsaquo; Ollama &rsaquo; ถอนการติดตั้ง แล้วลบโฟลเดอร์ <code>%USERPROFILE%\.ollama</code></span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">SelfCheck TH โอเพนซอร์ส สัญญาอนุญาต MIT ไม่เก็บข้อมูล ไม่มีระบบเก็บสถิติ รายการคำอยู่ในโฟลเดอร์ rules ของโครงการ ไม่ใช่คำปรึกษาทางกฎหมาย ถ้ากังวลจริงควรปรึกษาทนาย</div></footer>
+
+<script>/*RULES*/</script>
+<script>/*CORE*/</script>
+<script>/*APP*/</script>
+<!--AI-->
+</body>
+</html>

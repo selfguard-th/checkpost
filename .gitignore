@@ -1,0 +1,9 @@
+node_modules/
+*.zip
+# never commit real exports or scan results
+export/
+my-data/
+*.csv
+.claude/
+.remember/
+.DS_Store
