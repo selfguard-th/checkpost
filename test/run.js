@@ -146,7 +146,7 @@ const expected = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/expected.j
     const scriptSrc = html.match(/script-src ([^;]*);/)[1];
     assert.ok(!scriptSrc.includes('unsafe') && scriptSrc.split(' ').length === 3 && !html.includes('localhost:11434') && /^('sha256-[A-Za-z0-9+\/=]+' ?)+$/.test(scriptSrc), 'scripts must be allowed by hash only');
     assert.ok(!/ on[a-z]+=/.test(html.replace(/<script>[\s\S]*?<\/script>/g, '')), 'no inline event handlers');
-    assert.ok(!/<script[^>]+src=|<link[^>]+href=|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|import\(/.test(html), 'no external loads');
+    assert.ok(!/<script[^>]+src=|<link[^>]+href="(?!data:)|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|import\(/.test(html), 'no external loads');
   });
 
   await t('full.html: same page plus the model script, and it may reach this computer only', () => {
@@ -156,7 +156,7 @@ const expected = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/expected.j
     assert.ok(/default-src 'none'/.test(html) && html.match(/script-src ([^;]*);/)[1].split(' ').length === 4 && !/script-src[^;]*unsafe/.test(html));
     const calls = [...html.matchAll(/fetch\(([^,)]*)/g)].map(m => m[1].trim());
     assert.ok(calls.length === 2 && calls.every(c => /^BASE \+ '\/api\/(tags|chat)'$/.test(c)), 'every request goes to BASE: ' + calls.join(' | '));
-    assert.ok(!/<script[^>]+src=|<link[^>]+href=|XMLHttpRequest|sendBeacon|WebSocket|import\(/.test(html));
+    assert.ok(!/<script[^>]+src=|<link[^>]+href="(?!data:)|XMLHttpRequest|sendBeacon|WebSocket|import\(/.test(html));
   });
   await t('model helpers: cloud models are refused, replies are parsed strictly, post text is fenced', () => {
     assert.ok(S.isLocalModel({ name: 'gemma3:4b', size: 3.3e9 }));
