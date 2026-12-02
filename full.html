@@ -10,185 +10,234 @@
 <meta name="description" content="เช็คโพสต์เก่าบน Facebook และ X ที่อาจเสี่ยง ม.112 หมิ่นประมาท ดูหมิ่นศาล พ.ร.บ.คอมพิวเตอร์ จากไฟล์ข้อมูลของคุณเอง ทำงานในเครื่อง ไม่ส่งข้อมูลออก">
 <style>
 :root{
-  --ink:#10203a;--ink2:#44526a;--paper:#fff;--band:#eef2f6;--line:#d5dce5;
-  --pen:#ffe14a;--go:#1c7a4c;--hi:#c2302a;--md:#cf7a16;--lo:#6f7a3d;
+  --ink:#17201c;--ink2:#4d5852;--paper:#fff;--band:#f3f5f2;--line:#dde2dd;--rule:#c7cec8;
+  --seal:#0d6650;--seal2:#e6f1ec;--pen:#ffe169;--hi:#b42318;--md:#b45d09;--lo:#68713a;
   --font:"Sukhumvit Set","IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI","Thonburi",Tahoma,system-ui,sans-serif;
+  --loop:"Noto Serif Thai","Sathu","Ayuthaya","Leelawadee UI",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.75}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--seal)}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
 .read{max-width:38em}
-h1,h2,h3{line-height:1.3;margin:0}
-h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:800}
-h3{font-size:1.1rem;font-weight:700}
+h1,h2,h3{line-height:1.3;margin:0;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.015em;line-height:1.22}
+h2{font-size:clamp(1.35rem,2.6vw,1.65rem)}
+h3{font-size:1.08rem}
 p{margin:.7em 0}
 .soft{color:var(--ink2)}.small{font-size:.9rem}
-mark{background:var(--pen);color:inherit;padding:0 3px;border-radius:2px}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--band);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
-pre.cmd{background:var(--ink);color:#fff;padding:12px 14px;border-radius:6px;overflow-x:auto;margin:8px 0;font-size:.86rem;line-height:1.5}
+mark{background:var(--pen);color:inherit;padding:0 2px}
+code{font-family:var(--mono);font-size:.86em;background:var(--band);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre.cmd{background:var(--ink);color:#f1f4f2;padding:12px 14px;border-radius:4px;overflow-x:auto;margin:8px 0;font-size:.86rem;line-height:1.55}
 pre.cmd code{background:none;color:inherit;padding:0}
 
 /* top bar */
 .top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.brand{font-weight:800;text-decoration:none}
-.top nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:.95rem}
-.top nav a{text-decoration:none;border-bottom:2px solid transparent}
-.top nav a:hover{border-bottom-color:var(--pen)}
-.buildtag{font-size:.82rem;background:var(--band);border-radius:4px;padding:2px 8px}
+.top .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:1.05rem}
+.brand svg{width:22px;height:22px;display:block}
+.top nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:.94rem}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.buildtag{font-size:.8rem;color:var(--ink2);border:1px solid var(--rule);border-radius:3px;padding:0 7px}
 
 /* hero */
-.hero{padding:40px 0 34px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
-.hero p.lede{font-size:1.08rem;max-width:30em}
-.think{margin:16px 0;padding:10px 0 10px 18px;border-left:6px solid var(--pen)}
-.think p{margin:0;font-size:1.3rem;font-weight:700;line-height:1.5}
-.think footer{border:0;padding:0;margin-top:4px;font-size:.85rem;color:var(--ink2)}
-.specimen{border:1px solid var(--line);border-left:6px solid var(--md);border-radius:8px;padding:14px 16px;background:#fff}
-.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:6px;margin-top:6px}
-.cta:hover{background:#1c3157}
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.think{margin:22px 0 18px;padding:0}
+.think p{margin:0;font-family:var(--loop);font-size:1.32rem;line-height:1.6;color:var(--seal)}
+.think footer{border:0;padding:0;margin-top:6px;font-size:.84rem;color:var(--ink2)}
+.hero p.lede{font-size:1.04rem;max-width:31em;margin:.6em 0}
+.hero .acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.cta{display:inline-block;background:var(--seal);color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:4px}
+.cta:hover{background:#0a5241;color:#fff}
+.specimen{margin-top:8px}
+.specimen .cap{font-size:.82rem;color:var(--ink2);margin:0 0 8px}
+.specimen .item{margin:0}
 
-/* what / how / risk in one band */
-.know{background:var(--band);padding:30px 0 22px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.know h2{font-size:1.15rem;margin-bottom:8px}
-.know p{margin:.4em 0}
+/* proof */
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--band)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.proof .pf{padding:22px 24px 20px 0}
+.proof .pf+.pf{padding-left:24px;border-left:1px solid var(--line)}
+.proof h3{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.proof h3 svg{width:18px;height:18px;flex:none}
+.proof p{margin:.2em 0;font-size:.93rem;color:var(--ink2)}
+.proof code{background:#fff;border:1px solid var(--line)}
+
+/* what / limits */
+.know{padding:44px 0 36px}
+.know .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.know h2{font-size:1.25rem;margin-bottom:10px}
 ul.plain{list-style:none;padding:0;margin:0}
-ul.plain li{padding:5px 0 5px 26px;position:relative}
-ul.yes li::before{content:"";position:absolute;left:3px;top:.85em;width:11px;height:6px;border-left:3px solid var(--go);border-bottom:3px solid var(--go);transform:rotate(-45deg)}
-ul.no li::before{content:"";position:absolute;left:2px;top:1.05em;width:14px;height:3px;background:var(--hi)}
-ul.warn li::before{content:"";position:absolute;left:5px;top:.75em;width:9px;height:9px;background:var(--md);transform:rotate(45deg)}
-.wall{border-left:4px solid var(--hi);padding:6px 12px;margin:8px 0;background:#fff;border-radius:0 6px 6px 0;font-size:.95rem}
-.wall b{color:var(--hi)}
-details.more{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+ul.plain li{padding:6px 0 6px 28px;position:relative;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+ul.yes li::before{content:"";position:absolute;left:3px;top:.95em;width:11px;height:6px;border-left:2.5px solid var(--seal);border-bottom:2.5px solid var(--seal);transform:rotate(-45deg)}
+ul.no li::before{content:"";position:absolute;left:3px;top:1.15em;width:12px;height:2.5px;background:var(--hi)}
+ul.warn li::before{content:"!";position:absolute;left:2px;top:.5em;width:16px;height:16px;border-radius:50%;background:var(--md);color:#fff;font-size:.72rem;font-weight:700;line-height:16px;text-align:center}
+.wall{border-left:3px solid var(--seal);padding:4px 12px;margin:10px 0;background:var(--seal2);font-size:.94rem}
+.wall b{color:var(--seal)}
+details.more{margin-top:24px;border-top:1px solid var(--ink);padding-top:12px}
 details.more summary{cursor:pointer;font-weight:700}
-dl.risks{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+dl.risks{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 dl.risks div{padding:10px 0;border-top:1px solid var(--line)}
 dl.risks dt{font-weight:700}
 dl.risks dd{margin:2px 0 0;color:var(--ink2)}
 
-/* steps */
-.steps{padding:14px 24px 40px}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;padding:24px 0;border-top:1px solid var(--line)}
-.step:first-child{border-top:0}
-.step .num{font-size:1.5rem;font-weight:800;line-height:1;width:44px;height:44px;display:grid;place-items:center;background:var(--pen);border-radius:50%}
-.step h2{font-size:1.35rem;margin:6px 0 10px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mode{display:block;border:2px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;text-decoration:none}
-a.mode:hover{border-color:var(--ink2)}
-.mode.current{border-color:var(--ink);background:#fffbe0}
-.mode .here{background:var(--ink);color:#fff;font-size:.8rem;padding:1px 8px;border-radius:4px}
-.setup{margin-top:16px;padding:14px 18px;background:var(--band);border-radius:8px}
+/* steps: one rail, numbers on it */
+.steps{padding:8px 24px 48px;border-top:1px solid var(--line)}
+.steps>.lead{padding:36px 0 8px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 20px;position:relative;padding:18px 0 26px}
+.step::before{content:"";position:absolute;left:19px;top:58px;bottom:-18px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step .num{font-size:1.25rem;font-weight:700;line-height:1;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;position:relative}
+.step h2{font-size:1.3rem;margin:5px 0 10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.mode{display:block;padding:12px 16px;background:#fff;text-decoration:none}
+.mode+.mode{border-left:1px solid var(--rule)}
+a.mode:hover{background:var(--band);color:inherit}
+.mode.current{background:var(--seal2);box-shadow:inset 0 -3px 0 var(--seal)}
+.mode .here{color:var(--seal);font-size:.8rem;font-weight:700;margin-left:6px}
+.setup{margin-top:18px;padding:16px 20px;border:1px solid var(--rule);border-radius:4px}
 .setup ol{padding-left:1.3em;margin:8px 0}
-.setup li{margin:8px 0}
-.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-.seg button{border:0;border-radius:0;background:#fff;padding:4px 16px}
+.setup li{margin:10px 0}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:#fff;padding:3px 14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.alert{border-left:5px solid var(--hi);background:#fff;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
-details.how{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.alert{border-left:3px solid var(--hi);background:#fdf3f2;padding:10px 14px;margin:10px 0}
+details.how{border-top:1px solid var(--line);padding:10px 0}
+details.how:last-of-type{border-bottom:1px solid var(--line)}
 details.how summary{cursor:pointer;font-weight:700}
 details.how ol{margin:8px 0;padding-left:1.3em}
-.drop{border:2px dashed var(--ink2);border-radius:8px;padding:24px 18px;text-align:center;background:var(--band)}
-.drop.over{border-color:var(--ink);background:#fff8c9}
-button,.btn{font:inherit;color:var(--ink);padding:8px 16px;border-radius:6px;border:1px solid var(--ink2);background:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-button.primary,.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.drop{border:2px dashed var(--rule);border-radius:4px;padding:28px 18px;text-align:center}
+.drop.over{border-color:var(--seal);background:var(--seal2)}
+button,.btn{font:inherit;color:var(--ink);padding:7px 16px;border-radius:4px;border:1px solid var(--rule);background:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--ink);color:var(--ink)}
+button.primary,.btn.primary{background:var(--seal);color:#fff;border-color:var(--seal)}
+button.primary:hover,.btn.primary:hover{background:#0a5241;color:#fff}
 button:disabled{opacity:.45;cursor:default}
 label.btn input{display:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input[type=search],select{font:inherit;color:var(--ink);padding:7px 10px;border-radius:6px;border:1px solid var(--ink2);background:#fff;max-width:100%}
+input[type=search],select{font:inherit;color:var(--ink);padding:6px 10px;border-radius:4px;border:1px solid var(--rule);background:#fff;max-width:100%}
 
 /* results */
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 16px}
-.stat{font-size:.92rem;color:var(--ink2)}
-.stat b{display:block;font-size:1.7rem;color:var(--ink);line-height:1.2}
-.lv{display:inline-block;padding:1px 10px;border-radius:4px;color:#fff;font-size:.85rem;white-space:nowrap}
+.stats{display:flex;gap:0;flex-wrap:wrap;margin:6px 0 16px;border-top:1px solid var(--ink)}
+.stat{font-size:.88rem;color:var(--ink2);padding:10px 28px 6px 0}
+.stat b{display:block;font-size:1.6rem;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+.lv{display:inline-block;padding:0 8px;border-radius:3px;color:#fff;font-size:.82rem;white-space:nowrap}
 .lv.high{background:var(--hi)}.lv.medium{background:var(--md)}.lv.low{background:var(--lo)}
-.filters{background:var(--band);border-radius:6px;padding:12px 14px;margin:12px 0;display:grid;gap:8px}
-.flabel{font-size:.88rem;color:var(--ink2)}
-.chip{background:#fff;border:1px solid var(--ink2);border-radius:6px;padding:3px 12px;cursor:pointer}
-.aibox{border:2px solid var(--ink);border-radius:6px;padding:16px 18px;margin:0 0 18px}
-.bar{height:8px;background:var(--band);border-radius:4px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;width:0;background:var(--ink)}
-.item{border:1px solid var(--line);border-left:6px solid var(--lo);border-radius:6px;padding:16px 18px;margin:14px 0;background:#fff}
+.filters{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:12px 0;display:grid;gap:8px}
+.flabel{font-size:.86rem;color:var(--ink2)}
+.chip{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;cursor:pointer}
+.aibox{border:1px solid var(--rule);border-top:3px solid var(--seal);padding:16px 18px;margin:0 0 18px}
+.bar{height:6px;background:var(--band);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--seal)}
+.item{border:1px solid var(--line);border-left:4px solid var(--lo);border-radius:4px;padding:16px 18px;margin:14px 0;background:#fff}
 .item.high{border-left-color:var(--hi)}.item.medium{border-left-color:var(--md)}
-.item.marked{opacity:.6;background:#fafbfc}
+.item.marked{opacity:.6;background:#fafbfa}
 .item .meta{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
 .item .meta .where{color:var(--ink2);font-size:.9rem;display:flex;gap:12px;flex-wrap:wrap}
-.post{margin:12px 0;border-radius:12px;overflow:hidden;border:2px solid var(--pc);background:var(--pt);--pc:#1b66d1;--pt:#e8f0fd}
-.post.x{--pc:#0f1419;--pt:#eef0f2}
-.post figcaption{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;padding:7px 14px;font-size:.9rem;color:#fff;background:var(--pc)}
-.post .plat{font-weight:800;display:inline-flex;align-items:center;gap:7px}
-.post .plat svg{width:20px;height:20px;display:block}
-.post blockquote{margin:0;padding:14px 16px 16px;font-size:1.12rem;overflow-wrap:anywhere;white-space:pre-line;color:var(--ink)}
+.post{margin:12px 0;border-radius:10px;overflow:hidden;border:1.5px solid var(--pc);background:var(--pt);--pc:#1b66d1;--pt:#eef4fe}
+.post.x{--pc:#0f1419;--pt:#f2f3f4}
+.post figcaption{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;padding:6px 14px;font-size:.88rem;color:#fff;background:var(--pc)}
+.post .plat{font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.post .plat svg{width:18px;height:18px;display:block}
+.post blockquote{margin:0;padding:14px 16px 16px;font-size:1.1rem;overflow-wrap:anywhere;white-space:pre-line;color:var(--ink)}
 .item .why,.item .ai{margin:0 0 6px}
-.item .ai{padding:6px 10px;border-radius:4px;background:var(--band)}
-.item .ai.risky{box-shadow:inset 4px 0 0 var(--hi)}.item .ai.fine{box-shadow:inset 4px 0 0 var(--ink2)}.item .ai .caveat{display:block;font-size:.88rem;color:var(--ink2);margin-top:2px}
-.trial{display:inline-block;background:var(--md);color:#fff;font-size:.8rem;font-weight:400;padding:1px 8px;border-radius:4px;margin-left:6px;vertical-align:middle}.item .ai.unclear{box-shadow:inset 4px 0 0 var(--md)}
+.item .ai{padding:6px 10px;background:var(--band)}
+.item .ai.risky{box-shadow:inset 3px 0 0 var(--hi)}.item .ai.fine{box-shadow:inset 3px 0 0 var(--ink2)}.item .ai .caveat{display:block;font-size:.88rem;color:var(--ink2);margin-top:2px}
+.trial{display:inline-block;color:var(--md);border:1px solid currentColor;font-size:.76rem;font-weight:700;padding:0 6px;border-radius:3px;margin-left:6px;vertical-align:middle;line-height:1.5}.item .ai.unclear{box-shadow:inset 3px 0 0 var(--md)}
 .item .law{font-size:.9rem;color:var(--ink2);margin-bottom:12px}
 .item .law summary{cursor:pointer}
 .item .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .item .acts .grow{flex:1}
 .item .hint{margin-top:8px;font-size:.9rem;color:var(--ink2)}
-button.mk.on{background:var(--go);border-color:var(--go);color:#fff}
+button.mk.on{background:var(--seal);border-color:var(--seal);color:#fff}
 .empty{text-align:center;padding:28px;color:var(--ink2)}
 ul.tidy{padding-left:1.2em}
 ul.tidy li{margin:8px 0}
-footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);font-size:.9rem}
+body>footer{border-top:1px solid var(--ink);padding:24px 0 48px;color:var(--ink2);font-size:.88rem}
+body>footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+body>footer p{margin:.3em 0}
+body>footer b{color:var(--ink)}
 
 [data-build=basic] .only-full{display:none!important}
 [data-build=full] .only-basic{display:none!important}
 [hidden]{display:none!important}
 @media (max-width:760px){
   body{font-size:16px}
-  .hero{padding:26px 0}
-  .hero .wrap,.three,.modes,dl.risks{grid-template-columns:1fr}
-  .three{gap:18px}
-  .step{grid-template-columns:36px minmax(0,1fr);gap:0 12px}
-  .step .num{width:36px;height:36px;font-size:1.2rem}
-  .top nav{margin-left:0}
+  .wrap{padding:0 16px}.steps{padding:8px 16px 40px}
+  .hero{padding:32px 0}
+  .hero .wrap,.know .grid,.modes,dl.risks,body>footer .wrap{grid-template-columns:1fr}
+  .hero .wrap{gap:28px}.know .grid{gap:24px}
+  .proof .wrap{grid-template-columns:1fr}
+  .proof .pf,.proof .pf+.pf{padding:16px 0;border-left:0}
+  .proof .pf+.pf{border-top:1px solid var(--line)}
+  .mode+.mode{border-left:0;border-top:1px solid var(--rule)}
+  .step{grid-template-columns:34px minmax(0,1fr);gap:0 14px}
+  .step::before{left:16px;top:52px}
+  .step .num{width:34px;height:34px;font-size:1.05rem}
+  .top nav{margin-left:0;gap:16px}
 }
 </style>
 </head>
 <body data-build="full">
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top">เช็คโพสต์</a>
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0d6650"/><path d="M7 12.5l3.2 3.2L17.5 8.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>เช็คโพสต์</a>
   <span class="buildtag only-basic">สแกนพื้นฐาน</span><span class="buildtag only-full">สแกนแบบเต็ม (ทดลอง)</span>
   <nav aria-label="เนื้อหาในหน้านี้">
-    <a href="#know">ควรรู้ก่อนเริ่ม</a><a href="#start">เริ่มสแกน</a>
+    <a href="#know">ควรรู้ก่อนเริ่ม</a><a href="#start">เริ่มสแกน</a><a href="https://github.com/selfguard-th/checkpost">ดูโค้ด</a>
   </nav>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
   <div>
-    <h1>โพสต์เก่าของคุณ ยังปลอดภัยอยู่ไหม</h1>
+    <h1>โพสต์เก่าของคุณ<br>ยังปลอดภัยอยู่ไหม</h1>
     <blockquote class="think">
-      <p>ก่อนโพสต์ เราเป็นนายของคำพูด หลังโพสต์ คำพูดเป็นนายของเรา</p>
-      <footer>ดัดแปลงจากสุภาษิตไทย "ก่อนพูดเราเป็นนายคำพูด หลังพูดคำพูดเป็นนายเรา"</footer>
+      <p>ก่อนโพสต์ เราเป็นนายของคำพูด<br>หลังโพสต์ คำพูดเป็นนายของเรา</p>
+      <footer>ดัดแปลงจากสุภาษิตไทย</footer>
     </blockquote>
     <p class="lede">การให้ร้ายคนอื่นบนอินเทอร์เน็ตเป็นสิ่งที่ผิด ทั้งต่อคนที่ถูกพูดถึงและอาจผิดกฎหมายด้วย คิดก่อนโพสต์ทุกครั้ง</p>
     <p class="lede">ถ้าเคยพลาดไปแล้วและอยากกลับตัว เครื่องมือนี้ช่วยไล่อ่านโพสต์ คอมเมนต์ และสิ่งที่เคยกดถูกใจบน Facebook และ X จากไฟล์ข้อมูลของคุณเอง แล้วชี้ว่าอันไหนควรกลับไปดู คุณตัดสินใจและไปลบหรือซ่อนเอง</p>
-    <a class="cta" href="#start">ตรวจโพสต์ของตัวเอง</a>
+    <div class="acts"><a class="cta" href="#start">ตรวจโพสต์ของตัวเอง</a><a href="#proof" class="small">ข้อมูลไม่ออกนอกเครื่อง ตรวจเองได้</a></div>
   </div>
   <div class="specimen" aria-label="ตัวอย่างผลสแกน (ข้อความสมมติ)">
-    <div class="row"><span class="lv medium">เสี่ยงกลาง</span><b>ศาลและกระบวนการยุติธรรม</b></div>
-    <figure class="post x"><figcaption><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</span><span>คุณโพสต์</span><span>เมื่อ 2019-03-14 22:30</span></figcaption>
-      <blockquote>อ่านข่าวแล้วหงุดหงิด <mark>ศาลเตี้ย</mark>ชัดๆ <mark>555</mark></blockquote></figure>
-    <p class="small" style="margin:0"><b>ทำไมถึงติดธง:</b> กล่าวถึงศาลร่วมกับน้ำเสียงประชด</p>
-    <p class="soft small" style="margin:4px 0 0">ตัวอย่างสมมติ</p>
+    <p class="cap">หน้าตาผลสแกน (ตัวอย่างสมมติ)</p>
+    <article class="item medium">
+      <div class="meta"><span class="lv medium">เสี่ยงกลาง</span><b>ศาลและกระบวนการยุติธรรม</b></div>
+      <figure class="post x"><figcaption><span class="plat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</span><span>คุณโพสต์</span><span>2019-03-14 22:30</span></figcaption>
+        <blockquote>อ่านข่าวแล้วหงุดหงิด <mark>ศาลเตี้ย</mark>ชัดๆ <mark>555</mark></blockquote></figure>
+      <p class="why small"><b>ทำไมถึงติดธง:</b> กล่าวถึงศาลร่วมกับน้ำเสียงประชด</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="proof" id="proof" aria-label="หลักฐานว่าข้อมูลไม่ออกนอกเครื่อง"><div class="wrap">
+  <div class="pf">
+    <h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6.5a5 5 0 0110 0V9" fill="none" stroke="#0d6650" stroke-width="2"/><rect x="3" y="9" width="14" height="9" rx="2" fill="#0d6650"/></svg>เบราว์เซอร์บล็อกเน็ตให้</h3>
+    <p>หน้านี้ประกาศนโยบาย <code>connect-src <span class="only-basic">'none'</span><span class="only-full">localhost</span></code> ไว้ในโค้ด เบราว์เซอร์จึง<span class="only-basic">ไม่ยอมให้ส่งหรือรับอะไรจากเน็ตเลย</span><span class="only-full">ยอมให้คุยได้แค่กับ Ollama ในเครื่องคุณ</span></p>
+  </div>
+  <div class="pf">
+    <h3><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.5" fill="none" stroke="#0d6650" stroke-width="2"/><path d="M7 17h6" stroke="#0d6650" stroke-width="2" stroke-linecap="round"/></svg>ไม่มีเซิร์ฟเวอร์</h3>
+    <p>หน้านี้เป็นไฟล์ HTML ไฟล์เดียว ไฟล์ของคุณถูกอ่านในเบราว์เซอร์ ปิดแท็บแล้วทุกอย่างหาย ปิด Wi-Fi ระหว่างสแกนก็ได้</p>
+  </div>
+  <div class="pf">
+    <h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" fill="none" stroke="#0d6650" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>โค้ดเปิดทั้งหมด</h3>
+    <p>อ่านโค้ดและรายการคำได้ที่ <a href="https://github.com/selfguard-th/checkpost">github.com/selfguard-th/checkpost</a> หรือเปิดแท็บ Network ดูระหว่างสแกนก็ได้</p>
   </div>
 </div></section>
 
 <section class="know" id="know"><div class="wrap">
-  <div class="three">
+  <div class="grid">
     <div>
-      <h2>เราทำอะไร</h2>
+      <h2>เราทำอะไร และไม่ทำอะไร</h2>
       <ul class="plain yes">
         <li>อ่านไฟล์ข้อมูลจากบัญชีของคุณเอง</li>
         <li>ชี้โพสต์ที่อาจเสี่ยง พร้อมเหตุผล</li>
@@ -200,17 +249,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
       </ul>
     </div>
     <div>
-      <h2>ทำงานยังไง</h2>
-      <p>ทุกอย่างเกิดในเบราว์เซอร์บนเครื่องคุณ หน้านี้เป็นไฟล์เดียว ไม่มีเซิร์ฟเวอร์</p>
-      <div class="wall only-basic"><b>อินเทอร์เน็ตถูกปิดกั้น</b> หน้านี้ส่งหรือรับอะไรจากเน็ตไม่ได้เลย ปิด Wi-Fi ก่อนใช้ก็ได้</div>
-      <div class="wall only-full"><b>อินเทอร์เน็ตถูกปิดกั้น ยกเว้นทางเดียว</b> คุยได้กับโปรแกรม Ollama ในเครื่องคุณเท่านั้น</div>
-      <p class="soft small">ปิดแท็บแล้วโพสต์และผลสแกนหายหมด</p>
-    </div>
-    <div>
-      <h2>ความเสี่ยง</h2>
+      <h2>ข้อจำกัดที่ควรรู้</h2>
       <ul class="plain warn">
         <li>ไม่เจอ ไม่ได้แปลว่าปลอดภัย</li>
-        <li>ติดธงเกินบ่อย ธงคือ "ควรอ่านอีกรอบ"</li>
+        <li>ติดธงเกินบ่อย ธงแปลว่า "ควรอ่านอีกรอบ"</li>
         <li>ลบแล้ว ภาพที่คนแคปไว้ยังอยู่</li>
         <li>มีคดีอยู่แล้ว ปรึกษาทนายก่อนลบ</li>
       </ul>
@@ -231,6 +273,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
 </div></section>
 
 <div class="wrap steps" id="start">
+  <div class="lead"><h2>เริ่มสแกน</h2><p class="soft" style="margin:.3em 0 0">ห้าขั้น ใช้เวลาจริงไม่กี่นาที ที่นานคือรอแพลตฟอร์มส่งไฟล์ข้อมูลให้</p></div>
 
   <section class="step">
     <div class="num" aria-hidden="true">๑</div>
@@ -378,7 +421,16 @@ footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);fo
 </div>
 </main>
 
-<footer><div class="wrap">เช็คโพสต์ (CheckPost TH) โอเพนซอร์ส สัญญาอนุญาต MIT ไม่เก็บข้อมูล ไม่มีระบบเก็บสถิติ รายการคำอยู่ในโฟลเดอร์ rules ของโครงการ ไม่ใช่คำปรึกษาทางกฎหมาย ถ้ากังวลจริงควรปรึกษาทนาย</div></footer>
+<footer><div class="wrap">
+  <div>
+    <p><b>เช็คโพสต์</b> (CheckPost TH) โครงการโอเพนซอร์ส สัญญาอนุญาต MIT ดูแลโดยอาสาสมัครใน <a href="https://github.com/selfguard-th">selfguard-th</a></p>
+    <p>ไม่ใช่คำปรึกษาทางกฎหมาย ถ้ากังวลจริงควรปรึกษาทนาย</p>
+  </div>
+  <div>
+    <p>ไม่เก็บข้อมูล ไม่มีระบบเก็บสถิติ ไม่มีโฆษณา</p>
+    <p><a href="https://github.com/selfguard-th/checkpost">โค้ดและรายการคำ</a><br><a href="https://github.com/selfguard-th/checkpost/issues">แจ้งปัญหาหรือคำที่ทักผิด</a></p>
+  </div>
+</div></footer>
 
 <script>window.SELFCHECK_RULES = {"categories":[{"id":"accusation","label_th":"กล่าวหาว่าทำผิด (หมิ่นประมาท)","law":"ประมวลกฎหมายอาญา ม.326, ม.328 (หมิ่นประมาทโดยการโฆษณา), พ.ร.บ.คอมพิวเตอร์ ม.14","reason_th":"มีคำกล่าวหาว่าคนหรือองค์กรทำผิด ถ้าระบุตัวได้และพิสูจน์ไม่ได้ว่าเป็นความจริงเพื่อประโยชน์สาธารณะ อาจถูกฟ้องหมิ่นประมาท","terms":[{"t":"โกง","w":3},{"t":"ฉ้อโกง","w":3},{"t":"ต้มตุ๋น","w":3},{"t":"หลอกลวง","w":2},{"t":"มิจฉาชีพ","w":2},{"t":"แชร์ลูกโซ่","w":3},{"t":"ฟอกเงิน","w":3},{"t":"เงินเทา","w":3},{"t":"มาเฟีย","w":2},{"t":"คอร์รัปชัน","w":2},{"t":"คอรัปชั่น","w":2},{"t":"ทุจริต","w":2},{"t":"ยักยอก","w":3},{"t":"ติดสินบน","w":3},{"t":"รับสินบน","w":3},{"t":"ส่วย","w":2},{"t":"ขี้โกง","w":3},{"t":"โจร","w":2},{"t":"scam","w":3},{"t":"scammer","w":3},{"t":"fraud","w":3},{"t":"ponzi","w":3},{"t":"money laundering","w":3},{"t":"corrupt","w":2},{"t":"rug pull","w":2}]},{"id":"court","label_th":"ศาลและกระบวนการยุติธรรม","law":"ประมวลกฎหมายอาญา ม.198 (ดูหมิ่นศาล), ประมวลกฎหมายวิธีพิจารณาความแพ่ง ม.31-33 (ละเมิดอำนาจศาล)","reason_th":"กล่าวถึงศาลหรือผู้พิพากษา การวิจารณ์คำพิพากษาโดยสุจริตทำได้ แต่ถ้อยคำดูหมิ่นหรือกล่าวหาศาลอาจเข้าข่ายดูหมิ่นศาล","terms":[{"re":"ศาล(?!า|เจ้า|พระภูมิ|ตา|ยาย)","label":"ศาล","w":2},{"t":"ศาลรัฐธรรมนูญ","w":3},{"t":"ตุลาการ","w":2},{"t":"ผู้พิพากษา","w":2},{"t":"คำพิพากษา","w":2},{"t":"คำวินิจฉัย","w":2},{"t":"อัยการ","w":1},{"t":"court","w":1},{"t":"judge","w":1},{"t":"verdict","w":1},{"t":"constitutional court","w":3}]},{"id":"election_officials","label_th":"การเลือกตั้ง หน่วยงานรัฐ และเจ้าหน้าที่","law":"ประมวลกฎหมายอาญา ม.136 (ดูหมิ่นเจ้าพนักงาน), ม.326/328, พ.ร.ป.เลือกตั้ง ส.ส.","reason_th":"กล่าวถึงการเลือกตั้งหรือหน่วยงานรัฐ การแสดงความเห็นทางการเมืองทำได้ แต่ถ้าอยู่ร่วมกับการกล่าวหาหรือดูหมิ่นเจ้าหน้าที่หรือหน่วยงาน อาจถูกฟ้องได้","terms":[{"t":"กกต","w":2},{"t":"เลือกตั้ง","w":2},{"t":"บัตรเลือกตั้ง","w":2},{"t":"นับคะแนน","w":1},{"t":"หาเสียง","w":1},{"t":"ส.ส.","w":1},{"t":"ส.ว.","w":1},{"t":"สว.","w":1},{"t":"รัฐบาล","w":1},{"t":"นายกฯ","w":1},{"t":"นายกรัฐมนตรี","w":1},{"t":"รัฐมนตรี","w":1},{"t":"ตำรวจ","w":1},{"t":"ทหาร","w":1},{"t":"เจ้าหน้าที่รัฐ","w":1},{"t":"เจ้าพนักงาน","w":1},{"t":"ข้าราชการ","w":1},{"t":"ป.ป.ช.","w":1},{"t":"ปปช","w":1},{"t":"ดีเอสไอ","w":1},{"t":"election","w":1},{"t":"government","w":1},{"t":"police","w":1}]},{"id":"false_info","label_th":"ข้อมูลที่อาจเป็นเท็จ / กระทบความมั่นคง","law":"พ.ร.บ.คอมพิวเตอร์ ม.14(2) และ ม.14(3), ประมวลกฎหมายอาญา ม.116","reason_th":"เนื้อหาเกี่ยวกับข่าวลือ ความมั่นคง หรือเหตุร้าย ถ้าเป็นข้อมูลที่ยังไม่ยืนยันแล้วทำให้ตื่นตระหนกหรือกระทบความมั่นคง อาจเข้าข่าย พ.ร.บ.คอมฯ ม.14","terms":[{"t":"ข่าวลือ","w":2},{"t":"รัฐประหาร","w":2},{"t":"ปฏิวัติ","w":1},{"t":"ล้มล้างการปกครอง","w":3},{"t":"แบ่งแยกดินแดน","w":2},{"t":"ก่อการร้าย","w":2},{"t":"วางระเบิด","w":2},{"t":"ปลุกระดม","w":2},{"t":"ถอนเงินไม่ได้","w":2},{"t":"แบงก์รัน","w":2},{"t":"bank run","w":2},{"t":"ล้มละลาย","w":1},{"t":"insolvent","w":1},{"t":"fake news","w":1},{"t":"coup","w":2},{"t":"rumor","w":1},{"t":"rumour","w":1}]},{"id":"insult","label_th":"ถ้อยคำดูหมิ่น หยาบคาย","law":"ประมวลกฎหมายอาญา ม.393 (ดูหมิ่นซึ่งหน้า/โดยการโฆษณา), ม.136 ถ้าเป็นเจ้าพนักงาน","reason_th":"มีถ้อยคำดูหมิ่นหรือหยาบคาย ถ้าพูดถึงคนหรือหน่วยงานที่ระบุตัวได้ อาจเข้าข่ายดูหมิ่นหรือหมิ่นประมาท","terms":[{"t":"ควาย","w":2},{"t":"โง่","w":2},{"t":"เลว","w":2},{"t":"ชั่ว","w":2},{"t":"สารเลว","w":3},{"t":"ระยำ","w":3},{"t":"เหี้ย","w":3},{"t":"สัตว์นรก","w":3},{"t":"ไอ้สัตว์","w":3},{"t":"ตอแหล","w":3},{"t":"หน้าด้าน","w":2},{"t":"ไร้ยางอาย","w":2},{"t":"สวะ","w":3},{"t":"ขยะสังคม","w":3},{"t":"ส้นตีน","w":3},{"t":"แม่ง","w":1},{"t":"แมร่ง","w":1},{"t":"เตี้ย","w":1},{"t":"ศาลเตี้ย","w":3},{"t":"idiot","w":2},{"t":"stupid","w":2},{"t":"moron","w":2},{"t":"bastard","w":3},{"t":"asshole","w":3}]},{"id":"monarchy","label_th":"สถาบันพระมหากษัตริย์","law":"ประมวลกฎหมายอาญา ม.112","reason_th":"กล่าวถึงสถาบันฯ การกล่าวถึงด้วยความเคารพมักไม่มีปัญหา แต่ถ้าอยู่ร่วมกับการประชด เสียดสี หรือถ้อยคำเชิงลบ อาจถูกตีความว่าเข้าข่าย ม.112","terms":[{"t":"ในหลวง","w":2},{"t":"พระมหากษัตริย์","w":2},{"t":"กษัตริย์","w":2},{"t":"ราชินี","w":2},{"t":"พระราชินี","w":2},{"t":"พระบรม","w":2},{"t":"พระราช","w":2},{"t":"ราชวงศ์","w":2},{"t":"พระบรมวงศานุวงศ์","w":2},{"t":"เจ้าฟ้า","w":2},{"t":"ทูลกระหม่อม","w":2},{"t":"รัชกาล","w":2},{"re":"ร\\.\\s?(9|10|๙|๑๐)(?![0-9๐-๙])","label":"ร.9 / ร.10","w":2},{"t":"เสด็จ","w":2},{"t":"ขบวนเสด็จ","w":3},{"t":"รับเสด็จ","w":2},{"t":"ทรงพระ","w":2},{"t":"สถาบันกษัตริย์","w":3},{"t":"สถาบันฯ","w":3},{"t":"สถาบันพระมหากษัตริย์","w":3},{"re":"สถาบัน(?!การ|วิจัย|ศึกษา|อุดม|ภาษา|เทคโน|ราชภัฏ|บัณฑิต|พัฒนา|ส่งเสริม|ประสาท|ไฟฟ้า|ยาน|นิติ|ทาง|สอน|กวดวิชา|อาหาร|ฯ|กษัตริย์|พระมหา)","label":"สถาบัน (ไม่ระบุ)","w":1},{"t":"เบื้องสูง","w":3},{"re":"(ม\\.|มาตรา)\\s?112","label":"ม.112","w":3},{"t":"ล้มเจ้า","w":3},{"t":"ราชวัง","w":1},{"t":"พระตำหนัก","w":1},{"t":"ตราพระราชทาน","w":2},{"t":"monarchy","w":2},{"t":"monarch","w":2},{"t":"lese majeste","w":3},{"t":"lèse-majesté","w":3},{"t":"royal motorcade","w":3},{"t":"Thai king","w":2},{"t":"royal family","w":2},{"re":"ขบวน\\s?สด\\.","label":"ขบวน สด. (ตัวย่อ)","w":3}]},{"id":"personal_data","label_th":"ข้อมูลส่วนบุคคลของผู้อื่น","law":"พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA), ประมวลกฎหมายอาญา ม.326","reason_th":"อาจมีเบอร์โทร เลขบัตรประชาชน เลขบัญชี หรือการประจานผู้อื่น การเปิดเผยข้อมูลส่วนบุคคลของคนอื่นโดยไม่ได้รับอนุญาตอาจผิด PDPA","terms":[{"re":"(?<![0-9])0[689][0-9][- ]?[0-9]{3}[- ]?[0-9]{4}(?![0-9])","label":"เบอร์มือถือ","w":2},{"re":"(?<![0-9])[1-8][- ]?[0-9]{4}[- ]?[0-9]{5}[- ]?[0-9]{2}[- ]?[0-9](?![0-9])","label":"รูปแบบเลขบัตรประชาชน","w":3},{"t":"เลขบัตรประชาชน","w":2},{"t":"เลขบัญชี","w":1},{"t":"บ้านเลขที่","w":1},{"t":"ประจาน","w":2},{"t":"แฉ","w":1}]},{"id":"promotion","label_th":"โฆษณาการพนัน / ชวนลงทุนเกินจริง","law":"พ.ร.บ.การพนัน พ.ศ.2478, พ.ร.ก.สินทรัพย์ดิจิทัล พ.ศ.2561, พ.ร.บ.คอมพิวเตอร์ ม.14(1)","reason_th":"มีลักษณะชวนเล่นพนันหรือชวนลงทุนแบบรับประกันผลตอบแทน ซึ่งอาจผิดกฎหมายพนันหรือกฎ ก.ล.ต.","terms":[{"t":"บาคาร่า","w":2},{"t":"คาสิโนออนไลน์","w":3},{"t":"เว็บพนัน","w":3},{"t":"แทงบอล","w":2},{"t":"สล็อต","w":1},{"t":"หวยออนไลน์","w":2},{"t":"การันตีผลตอบแทน","w":3},{"t":"ไม่มีขาดทุน","w":3},{"t":"กำไรต่อเดือน","w":2},{"t":"guaranteed return","w":3},{"t":"referral code","w":1},{"t":"โค้ดเชิญ","w":1}]}],"modifiers":{"_comment":"Tone modifiers do not flag a post on their own. They only add score when they appear together with a category listed in combos.","modifiers":[{"id":"sarcasm","label_th":"น้ำเสียงประชด/ล้อเลียน","terms":[{"t":"555","w":1},{"t":"lol","w":1},{"t":"lmao","w":1},{"t":"😂","w":1},{"t":"🤣","w":1},{"t":"🙄","w":1},{"t":"ประชด","w":1},{"t":"เก่งจัง","w":1},{"t":"ครับท่าน","w":1},{"t":"สินะ","w":1},{"t":"ไม่เว้น","w":1},{"t":"เอาอีกแล้ว","w":1},{"t":"รถติด","w":1},{"t":"ปิดถนน","w":1},{"t":"ปิดทาง","w":1},{"t":"อีกแล้ว","w":1},{"t":"จบข่าว","w":1},{"t":"มันยังไง","w":1},{"t":"ทางด่วน","w":1}]},{"id":"threat","label_th":"ถ้อยคำพาดพิงการใช้อำนาจหรือการข่มขู่","terms":[{"t":"อุ้ม","w":1},{"t":"อุ้มหาย","w":2},{"t":"เก็บเงียบ","w":1},{"t":"มือที่มองไม่เห็น","w":1},{"t":"อยู่เหนือกฎหมาย","w":2},{"t":"แตะไม่ได้","w":1}]},{"id":"target","label_th":"ระบุตัวบุคคลหรือองค์กร","terms":[{"re":"(?<![A-Za-z0-9_])@[A-Za-z0-9_]{2,}","label":"@ชื่อบัญชี","w":1},{"t":"บริษัท","w":1},{"t":"จำกัด (มหาชน)","w":1},{"re":"(?<![A-Za-z])\\$?[A-Z]{3,6}(?![A-Za-z])","label":"ชื่อย่อหุ้น/เหรียญ","w":1,"case":true}]},{"id":"hearsay","label_th":"ข้อมูลที่ยังไม่ยืนยัน (ได้ยินมา)","terms":[{"t":"ลือกันว่า","w":1},{"t":"เขาว่ากันว่า","w":1},{"t":"ได้ข่าวมาว่า","w":1},{"t":"ข่าววงใน","w":1},{"t":"แหล่งข่าวบอกว่า","w":1},{"t":"ยังไม่ยืนยัน","w":1},{"t":"unconfirmed","w":1},{"t":"I heard that","w":1}]}],"combos":[{"if":"monarchy","with":["sarcasm","threat","insult","accusation"],"add":4,"reason_th":"กล่าวถึงสถาบันฯ ร่วมกับการประชด ข่มขู่ ดูหมิ่น หรือกล่าวหา จุดนี้เสี่ยง ม.112 สูง"},{"if":"court","with":["insult","accusation","sarcasm","threat"],"add":3,"reason_th":"กล่าวถึงศาลร่วมกับถ้อยคำดูหมิ่นหรือกล่าวหา อาจเข้าข่ายดูหมิ่นศาล"},{"if":"election_officials","with":["insult","accusation"],"add":1,"reason_th":"กล่าวหาหรือดูหมิ่นหน่วยงานรัฐหรือผู้จัดการเลือกตั้ง"},{"if":"accusation","with":["target"],"add":1,"reason_th":"กล่าวหาโดยระบุตัวบุคคลหรือบริษัทได้"},{"if":"insult","with":["target"],"add":1,"reason_th":"ใช้ถ้อยคำดูหมิ่นโดยระบุตัวบุคคลหรือบริษัทได้"},{"if":"false_info","with":["hearsay","sarcasm","accusation"],"add":2,"reason_th":"ข้อมูลอ่อนไหวที่ยังไม่ยืนยัน (ข่าวลือ ได้ยินมา) ถ้าเป็นเท็จและทำให้ตื่นตระหนก อาจเข้าข่าย พ.ร.บ.คอมฯ ม.14"}],"levels":{"high":7,"medium":4,"low":2}}};</script>
 <script>/*
